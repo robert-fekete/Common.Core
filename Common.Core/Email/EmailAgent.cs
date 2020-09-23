@@ -38,6 +38,12 @@ namespace Common.Core.Email
             return await imap.GetMessagesAsync(cancellationToken);
         }
 
+        public async Task<IReadOnlyCollection<EmailMessage>> GetMessagesAsync(string subjectQuery, CancellationToken cancellationToken)
+        {
+            var imap = new ImapAgent(configuration);
+            return await imap.GetMessagesAsync(subjectQuery, cancellationToken);
+        }
+
         public async Task DeleteMessageAsync(IEnumerable<uint> ids, CancellationToken cancellationToken)
         {
             var imap = new ImapAgent(configuration);

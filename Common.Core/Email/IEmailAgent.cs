@@ -10,5 +10,6 @@ namespace Common.Core.Email
         Task SendHtmlMessageAsync(string toAddress, string subject, string content);
         Task SendMessageAsync(string toAddress, string subject, string content);
         Task DeleteMessageAsync(IEnumerable<uint> ids, CancellationToken cancellationToken);
+        Task<IReadOnlyCollection<EmailMessage>> GetMessagesAsync(string subjectQuery, CancellationToken cancellationToken);
     }
 }
