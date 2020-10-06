@@ -48,7 +48,7 @@ namespace Common.Core.Email.Imap
 					foreach (var uid in uids)
 					{
 						var message = await client.Inbox.GetMessageAsync(uid, cancellationToken);
-						messages.Add(new EmailMessage(uid.Id, message.Subject, message.TextBody, message.HtmlBody));
+						messages.Add(new EmailMessage(uid.Id, message.Subject, message.Date.LocalDateTime, message.TextBody, message.HtmlBody));
 					}
 
 					return messages;
