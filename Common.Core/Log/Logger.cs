@@ -92,9 +92,12 @@ namespace Common.Core.Log
         private void LogFilePaths()
         {
             var fileProviders = logProviders.Where(p => p is FileLogProvider).Cast<FileLogProvider>();
-            foreach(var provider in fileProviders)
+            using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(10)))
             {
-                ((ILogger)this).LogDebugAsync($"Log file: {provider.FilePath}");
+                foreach (var provider in fileProviders)
+                {
+                    ((ILogger)this).LogDebugAsync($"Log file: {provider.FilePath}", tokenSource.Token);
+                }
             }
         }
     }
