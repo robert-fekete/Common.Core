@@ -1,10 +1,9 @@
-﻿using Common.Core.Email;
-using Common.Core.Email.Configuration;
+﻿using Common.Core.Email.Configuration;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 
-namespace Common.Core
+namespace Common.Core.Email
 {
     public static class ServiceCollectionExtensions
     {
