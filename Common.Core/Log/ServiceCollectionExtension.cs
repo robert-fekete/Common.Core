@@ -7,7 +7,6 @@ namespace Common.Core.Log
 {
     public static class ServiceCollectionExtension
     {
-        // TODO Move log to Core
         public static void RegisterLogger(this IServiceCollection services, IConfiguration configuration)
         {
             var loggerConfig = new LoggerConfiguration();
