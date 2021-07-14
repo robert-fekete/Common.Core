@@ -5,17 +5,25 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Common.Primitives" Version="1.0.6" />
     <PackageReference Include="MailKit" Version="2.9.0" />
     <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="3.1.7" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="3.1.7" />
     <PackageReference Include="Microsoft.Extensions.Options" Version="3.1.7" />
     <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="3.1.7" />
+    <PackageReference Include="RF.Common.Primitives" Version="1.0.0" />
   </ItemGroup>
 
   <PropertyGroup>
     <LangVersion>8.0</LangVersion>
     <Nullable>enable</Nullable>
+    <Authors>robert-fekete</Authors>
+    <PackageId>RF.Common.Core</PackageId>
+    <Description>This package includes the core shared functionality that can be useful for different types of projects (UI, web, etc).
+
+List of topics:
+- E-mail
+- Logging</Description>
+    <RepositoryUrl>https://github.com/robert-fekete/Common</RepositoryUrl>
   </PropertyGroup>
 
 </Project>
