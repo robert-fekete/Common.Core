@@ -19,7 +19,7 @@ namespace Common.Core.Log.Providers
         {
             if (line.Contains("[Debug"))
             {
-                Console.ForegroundColor = ConsoleColor.DarkGray;
+                Console.ForegroundColor = ConsoleColor.DarkGreen;
             }
             else if (line.Contains("[Error"))
             {
