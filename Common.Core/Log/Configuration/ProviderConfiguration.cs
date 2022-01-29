@@ -1,4 +1,5 @@
-﻿using Common.Core.Log.Providers;
+﻿using Common.Core.Extensions;
+using Common.Core.Log.Providers;
 using System;
 
 namespace Common.Core.Log.Configuration
@@ -14,8 +15,7 @@ namespace Common.Core.Log.Configuration
             var path = Path;
             if (path != null && !System.IO.Path.IsPathRooted(path))
             {
-                var root = GetRootFolder();
-                path = System.IO.Path.Combine(root, path);
+                path = PathExtensions.ResolveRelativePath(path);
             }
 
             if (!Enum.TryParse<LogLevel>(Level, out var logLevel))
@@ -46,28 +46,6 @@ namespace Common.Core.Log.Configuration
                         throw new InvalidOperationException($"Invalid log provider type: {logProviderType}");
                 }
             }
-        }
-
-        private string GetRootFolder()
-        {
-            //var logPath = @"C:\Users\Roberto\source\repos\ThePloyer\ThePloyer.Remote.App\bin\Debug\netcoreapp3.1\params.txt";
-            //string codeBase = Assembly.GetExecutingAssembly().CodeBase;
-            //UriBuilder uri = new UriBuilder(codeBase);
-            //string path = Uri.UnescapeDataString(uri.Path);
-            //var a = System.IO.Path.GetDirectoryName(path);
-
-            //var b = AppDomain.CurrentDomain.BaseDirectory;
-
-            //string fullPath = typeof(ProviderConfiguration).Assembly.Location;
-
-            //var c = System.IO.Path.GetDirectoryName(fullPath);
-
-
-            //File.AppendAllText(logPath, $"{a}\n");
-            //File.AppendAllText(logPath, $"{b}\n");
-            //File.AppendAllText(logPath, $"{c}\n");
-
-            return AppDomain.CurrentDomain.BaseDirectory!;
         }
 
         private enum LogProviderType
