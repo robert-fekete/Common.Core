@@ -8,5 +8,6 @@ namespace Common.Core.Log
         LogLevel MinimumLogLevel { get; }
 
         Task LogLineAsync(string line, CancellationToken cancellationToken);
+        void LogLine(string line);
     }
 }

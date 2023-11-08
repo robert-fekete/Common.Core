@@ -17,7 +17,13 @@ namespace Common.Core.Log.Providers
 
         public Task LogLineAsync(string line, CancellationToken cancellationToken)
         {
-            if (line.Contains("[Debug"))
+            LogLine(line);
+            return Task.CompletedTask;
+        }
+
+        public void LogLine(string line)
+        {
+            if (line.Contains("[Debug") || line.Contains("[Trace"))
             {
                 Console.ForegroundColor = ConsoleColor.DarkGreen;
             }
@@ -32,7 +38,6 @@ namespace Common.Core.Log.Providers
             Console.WriteLine(line);
 
             Console.ForegroundColor = DefaultConsoleColor;
-            return Task.CompletedTask;
         }
     }
 }

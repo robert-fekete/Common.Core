@@ -22,5 +22,11 @@ namespace Common.Core.Log.Providers
             await File.AppendAllTextAsync(FilePath, line, cancellationToken);
             await File.AppendAllTextAsync(FilePath, Environment.NewLine, cancellationToken);
         }
+
+        public void LogLine(string line)
+        {
+            File.AppendAllText(FilePath, line);
+            File.AppendAllText(FilePath, Environment.NewLine);
+        }
     }
 }

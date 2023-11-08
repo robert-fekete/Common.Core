@@ -18,8 +18,13 @@ namespace Common.Core.Log.Providers
         public List<string> LogMessages { get; } = new List<string>();
         public Task LogLineAsync(string line, CancellationToken cancellationToken)
         {
-            LogMessages.Add(line);
+            LogLine(line);
             return Task.CompletedTask;
+        }
+
+        public void LogLine(string line)
+        {
+            LogMessages.Add(line);
         }
     }
 }

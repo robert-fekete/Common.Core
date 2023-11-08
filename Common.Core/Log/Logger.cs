@@ -19,6 +19,67 @@ namespace Common.Core.Log
             LogFilePaths();
         }
 
+        // Sync implementations
+        void ILogger.LogTrace(string message)
+        {
+            LogMessage(message, LogLevel.Trace);
+        }
+
+        void ILogger.LogTrace(string message, Exception ex)
+        {
+            LogException(message, ex, LogLevel.Trace);
+        }
+
+        void ILogger.LogDebug(string message)
+        {
+            LogMessage(message, LogLevel.Debug);
+        }
+
+        void ILogger.LogDebug(string message, Exception ex)
+        {
+            LogException(message, ex, LogLevel.Debug);
+        }
+
+        void ILogger.LogInfo(string message)
+        {
+            LogMessage(message, LogLevel.Info);
+        }
+
+        void ILogger.LogInfo(string message, Exception ex)
+        {
+            LogException(message, ex, LogLevel.Info);
+        }
+
+        void ILogger.LogWarning(string message)
+        {
+            LogMessage(message, LogLevel.Warning);
+        }
+
+        void ILogger.LogWarning(string message, Exception ex)
+        {
+            LogException(message, ex, LogLevel.Warning);
+        }
+
+        void ILogger.LogError(string message)
+        {
+            LogMessage(message, LogLevel.Error);
+        }
+        void ILogger.LogError(string message, Exception ex)
+        {
+            LogException(message, ex, LogLevel.Error);
+        }
+
+        // Async implementation
+        async Task ILogger.LogTraceAsync(string message, CancellationToken cancellationToken)
+        {
+            await LogMessageAsync(message, LogLevel.Trace, cancellationToken);
+        }
+
+        async Task ILogger.LogTraceAsync(string message, Exception ex, CancellationToken cancellationToken)
+        {
+            await LogExceptionAsync(message, ex, LogLevel.Trace, cancellationToken);
+        }
+
         async Task ILogger.LogDebugAsync(string message, CancellationToken cancellationToken)
         {
             await LogMessageAsync(message, LogLevel.Debug, cancellationToken);
@@ -59,6 +120,40 @@ namespace Common.Core.Log
             await LogExceptionAsync(message, ex, LogLevel.Error, cancellationToken);
         }
 
+
+        // Sync implementation
+        private void LogMessage(string message, LogLevel logLevel)
+        {
+            var timeStamp = DateTime.Now;
+            LogLine(message, logLevel, timeStamp);
+        }
+
+        private void LogException(string message, Exception ex, LogLevel logLevel)
+        {
+            var timeStamp = DateTime.Now;
+            LogLine(message, logLevel, timeStamp);
+            LogLine(ex.Message, logLevel, timeStamp);
+            if (ex.StackTrace != null)
+            {
+                LogLine(ex.StackTrace, logLevel, timeStamp);
+            }
+        }
+
+        private void LogLine(string message, LogLevel logLevel, DateTime timeStamp)
+        {
+            var line = string.Format(LINE_TEMPLATE, timeStamp, logLevel, message);
+
+            foreach (var logProvider in logProviders)
+            {
+                if ((int)logProvider.MinimumLogLevel <= (int)logLevel)
+                {
+                    logProvider.LogLine(line);
+                }
+            }
+        }
+
+        // Async implementation
+        // This is the exact duplicate, but I am not sure how to re-use code between sync and async flow #scrappy
         private async Task LogMessageAsync(string message, LogLevel logLevel, CancellationToken cancellationToken)
         {
             var timeStamp = DateTime.Now;
@@ -92,12 +187,9 @@ namespace Common.Core.Log
         private void LogFilePaths()
         {
             var fileProviders = logProviders.Where(p => p is FileLogProvider).Cast<FileLogProvider>();
-            using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(10)))
+            foreach (var provider in fileProviders)
             {
-                foreach (var provider in fileProviders)
-                {
-                    ((ILogger)this).LogDebugAsync($"Log file: {provider.FilePath}", tokenSource.Token);
-                }
+                LogMessage($"Using log file: {provider.FilePath}", LogLevel.Trace);
             }
         }
     }

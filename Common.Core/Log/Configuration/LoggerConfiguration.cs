@@ -7,6 +7,6 @@ namespace Common.Core.Log.Configuration
     {
         public IEnumerable<ProviderConfiguration>? Providers { get; set; }
 
-        public IEnumerable<ILogProvider> GetLogProviders() => Providers.Select(p => p.GetLogProvider());
+        public IEnumerable<ILogProvider> GetLogProviders() => Providers!.Select(p => p.GetLogProvider());
     }
 }
