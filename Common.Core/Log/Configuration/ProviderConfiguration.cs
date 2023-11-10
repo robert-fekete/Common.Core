@@ -1,5 +1,6 @@
 ﻿using Common.Core.Extensions;
 using Common.Core.Log.Providers;
+using Common.Core.Log.Providers.FileRotate;
 using System;
 
 namespace Common.Core.Log.Configuration
@@ -9,6 +10,8 @@ namespace Common.Core.Log.Configuration
         public string? Type { get; set; }
         public string? Level { get; set; }
         public string? Path { get; set; }
+        public RotatePeriod? Rotate { get; set; }
+        public int? MaxLogFiles { get; set; }
 
         public ILogProvider GetLogProvider()
         {
@@ -36,7 +39,20 @@ namespace Common.Core.Log.Configuration
                             {
                                 throw new InvalidOperationException("File path can't be empty for file logger");
                             }
-                            return new FileLogProvider(path, logLevel);
+                            IRotateStrategy fileRotateStrategy = new NoRotateStrategy();
+                            if (Rotate.HasValue || MaxLogFiles.HasValue)
+                            {
+                                if (!Rotate.HasValue)
+                                {
+                                    throw new InvalidOperationException($"{nameof(Rotate)} property can't be empty for file logger if {nameof(MaxLogFiles)} is not empty");
+                                }
+                                if (!MaxLogFiles.HasValue)
+                                {
+                                    throw new InvalidOperationException($"{nameof(MaxLogFiles)} property can't be empty for file logger if {nameof(Rotate)} is not empty");
+                                }
+                                fileRotateStrategy = new TimeBasedRotateStrategy(Rotate.Value, MaxLogFiles.Value);
+                            }
+                            return new FileLogProvider(path, logLevel, fileRotateStrategy);
                         }
                     case LogProviderType.Console:
                         return new ConsoleLogProvider(logLevel);
