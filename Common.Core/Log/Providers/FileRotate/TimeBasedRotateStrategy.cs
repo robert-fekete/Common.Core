@@ -18,9 +18,14 @@ namespace Common.Core.Log.Providers.FileRotate
             { RotatePeriod.Hourly , (d, n) => d.AddHours(-n) },
             { RotatePeriod.Daily, (d, n) => d.AddDays(-n) },
         };
+        private readonly Dictionary<RotatePeriod, Predicate<(DateTime Prev, DateTime Current)>> timeComparer = new()
+        {
+            { RotatePeriod.Hourly , pair => pair.Prev.Year == pair.Current.Year && pair.Prev.Month == pair.Current.Month && pair.Prev.Day == pair.Current.Day && pair.Prev.Hour == pair.Current.Hour },
+            { RotatePeriod.Daily, pair => pair.Prev.Year == pair.Current.Year && pair.Prev.Month == pair.Current.Month && pair.Prev.Day == pair.Current.Day },
+        };
         private readonly RotatePeriod rotatePeriod;
         private readonly int maxFiles;
-        private DateOnly? currentDay;
+        private DateTime? currentEtap;
         private string? currentPath;
 
         public TimeBasedRotateStrategy(RotatePeriod rotatePeriod, int maxFiles)
@@ -31,10 +36,11 @@ namespace Common.Core.Log.Providers.FileRotate
 
         public string GetLogPath(string logPath, DateTime now)
         {
-            if (currentPath is null || currentDay is null || currentDay != DateOnly.FromDateTime(now))
+            // TODO FIX: We need to take a proper diff as this will always rotate daily not hourly
+            if (currentPath is null || currentEtap is null || !timeComparer[rotatePeriod]((currentEtap.Value, now)))
             {
                 currentPath = GenerateNewPath(logPath, now);
-                currentDay = DateOnly.FromDateTime(now);
+                currentEtap = now;
                 RemoveOldFiles(logPath, now);
             }
 
