@@ -16,19 +16,19 @@ namespace Common.Core.Email
             this.configuration = configuration;
         }
 
-        public async Task SendMessageAsync(string toAddress, string subject, string content)
+        public async Task SendMessageAsync(string toAddress, string subject, string content, CancellationToken cancellationToken)
         {
             using (var smtp = new SmtpAgent(configuration))
             {
-                await smtp.SendMessageAsync(toAddress, subject, content, false);
+                await smtp.SendMessageAsync(toAddress, subject, content, false, cancellationToken);
             }
         }
 
-        public async Task SendHtmlMessageAsync(string toAddress, string subject, string content)
+        public async Task SendHtmlMessageAsync(string toAddress, string subject, string content, CancellationToken cancellationToken)
         {
             using (var smtp = new SmtpAgent(configuration))
             {
-                await smtp.SendMessageAsync(toAddress, subject, content, true);
+                await smtp.SendMessageAsync(toAddress, subject, content, true, cancellationToken);
             }
         }
 

@@ -3,6 +3,7 @@ using System;
 using System.Net;
 using System.Net.Mail;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace Common.Core.Email.Smtp
@@ -16,19 +17,19 @@ namespace Common.Core.Email.Smtp
         {
             client = new SmtpClient(configuration.SmtpHost, configuration.SmtpPort)
             {
+                EnableSsl = true,
                 DeliveryMethod = SmtpDeliveryMethod.Network,
                 UseDefaultCredentials = false,
-                EnableSsl = true,
                 Credentials = new NetworkCredential(configuration.FromAddress, configuration.Password)
             };
             fromAddress = new MailAddress(configuration.FromAddress, configuration.SenderName);
         }
 
-        internal async Task SendMessageAsync(string toAddress, string subject, string content, bool isBodyHtml)
+        internal async Task SendMessageAsync(string toAddress, string subject, string content, bool isBodyHtml, CancellationToken cancellationToken)
         {
             using (var message = CreateMessage(toAddress, subject, content, isBodyHtml))
             {
-                await client.SendMailAsync(message);
+                await client.SendMailAsync(message,  cancellationToken);
             }
         }
 
