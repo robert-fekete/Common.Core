@@ -38,7 +38,7 @@ namespace Common.Core.Email.Imap
 				{
 					await client.ConnectAsync(configuration.ImapHost, configuration.ImapPort, SecureSocketOptions.SslOnConnect, cancellationToken);
 
-					await client.AuthenticateAsync(configuration.FromAddress, configuration.Password, cancellationToken);
+					await client.AuthenticateAsync(configuration.FromAddress, configuration.GetPassword(), cancellationToken);
 
 					await client.Inbox.OpenAsync(FolderAccess.ReadOnly, cancellationToken);
 
@@ -68,7 +68,7 @@ namespace Common.Core.Email.Imap
 				{
 					await client.ConnectAsync(configuration.ImapHost, configuration.ImapPort, SecureSocketOptions.SslOnConnect, cancellationToken);
 
-					await client.AuthenticateAsync(configuration.FromAddress, configuration.Password, cancellationToken);
+					await client.AuthenticateAsync(configuration.FromAddress, configuration.GetPassword(), cancellationToken);
 
 					await client.Inbox.OpenAsync(FolderAccess.ReadWrite, cancellationToken);
 

@@ -20,7 +20,7 @@ namespace Common.Core.Email.Smtp
                 EnableSsl = true,
                 DeliveryMethod = SmtpDeliveryMethod.Network,
                 UseDefaultCredentials = false,
-                Credentials = new NetworkCredential(configuration.FromAddress, configuration.Password)
+                Credentials = new NetworkCredential(configuration.FromAddress, configuration.GetPassword())
             };
             fromAddress = new MailAddress(configuration.FromAddress, configuration.SenderName);
         }
