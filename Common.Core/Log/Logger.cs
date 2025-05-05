@@ -12,10 +12,12 @@ namespace Common.Core.Log
     {
         private const string LINE_TEMPLATE = "{0:MM/dd/yy HH:mm:ss}    [{1, -7}]    {2}";
         private readonly IEnumerable<ILogProvider> logProviders;
+        private readonly LogLevel lowestLevel;
 
         public Logger(IEnumerable<ILogProvider> logProviders)
         {
             this.logProviders = logProviders;
+            lowestLevel = logProviders.Min(p => p.MinimumLogLevel);
             LogFilePaths();
         }
 
@@ -124,12 +126,22 @@ namespace Common.Core.Log
         // Sync implementation
         private void LogMessage(string message, LogLevel logLevel)
         {
+            if (logLevel < lowestLevel)
+            {
+                return;
+            }
+
             var timeStamp = DateTime.Now;
             LogLine(message, logLevel, timeStamp);
         }
 
         private void LogException(string message, Exception ex, LogLevel logLevel)
         {
+            if (logLevel < lowestLevel)
+            {
+                return;
+            }
+
             var timeStamp = DateTime.Now;
             LogLine(message, logLevel, timeStamp);
             LogLine(ex.Message, logLevel, timeStamp);
@@ -156,12 +168,22 @@ namespace Common.Core.Log
         // This is the exact duplicate, but I am not sure how to re-use code between sync and async flow #scrappy
         private async Task LogMessageAsync(string message, LogLevel logLevel, CancellationToken cancellationToken)
         {
+            if (logLevel < lowestLevel)
+            {
+                return;
+            }
+
             var timeStamp = DateTime.Now;
             await LogLineAsync(message, logLevel, timeStamp, cancellationToken);
         }
 
         private async Task LogExceptionAsync(string message, Exception ex, LogLevel logLevel, CancellationToken cancellationToken)
         {
+            if (logLevel < lowestLevel)
+            {
+                return;
+            }
+
             var timeStamp = DateTime.Now;
             await LogLineAsync(message, logLevel, timeStamp, cancellationToken);
             await LogLineAsync(ex.Message, logLevel, timeStamp, cancellationToken);

@@ -23,7 +23,7 @@ List of topics:
 - E-mail
 - Logging</Description>
     <RepositoryUrl>https://github.com/robert-fekete/Common</RepositoryUrl>
-    <Version>3.5.0</Version>
+    <Version>3.6.0</Version>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
   </PropertyGroup>
 
