@@ -50,8 +50,18 @@ namespace Common.Core.Utils
             }
         }
 
-        public static Optional<T> Of(T item) => new Optional<T>(item);
-        public static Optional<T> Empty() => new Optional<T>();
+        public Optional<U> Map<U>(Func<T, U> map)
+        {
+            return isEmpty ? Optional.Empty<U>() : new Optional<U>(map(item!));
+        }
+
+        public T OrElse(T defaultValue)
+        {
+            return isEmpty ? defaultValue : item!;
+        }
+
+        internal static Optional<T> Of(T item) => new Optional<T>(item);
+        internal static Optional<T> Empty() => new Optional<T>();
     }
 
     public static class Optional
