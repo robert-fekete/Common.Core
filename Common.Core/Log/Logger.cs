@@ -11,6 +11,7 @@ namespace Common.Core.Log
     internal class Logger : ILogger
     {
         private const string LINE_TEMPLATE = "{0:MM/dd/yy HH:mm:ss}    [{1, -7}]    {2}";
+        private const string MULTI_THREAD_LINE_TEMPLATE = "{0:MM/dd/yy HH:mm:ss}    [{1, -7}]    [{2}:{3}] {4}";
         private readonly IEnumerable<ILogProvider> logProviders;
         private readonly LogLevel lowestLevel;
 
@@ -20,6 +21,8 @@ namespace Common.Core.Log
             lowestLevel = logProviders.Min(p => p.MinimumLogLevel);
             LogFilePaths();
         }
+
+        private bool IsThreadIdNeeded => logProviders.Any(p => p.IsThreadIdNeeded);
 
         // Sync implementations
         void ILogger.LogTrace(string message)
@@ -153,7 +156,7 @@ namespace Common.Core.Log
 
         private void LogLine(string message, LogLevel logLevel, DateTime timeStamp)
         {
-            var line = string.Format(LINE_TEMPLATE, timeStamp, logLevel, message);
+            var line = FormatLine(timeStamp, logLevel, message);
 
             foreach (var logProvider in logProviders)
             {
@@ -195,7 +198,7 @@ namespace Common.Core.Log
 
         private async Task LogLineAsync(string message, LogLevel logLevel, DateTime timeStamp, CancellationToken cancellationToken)
         {
-            var line = string.Format(LINE_TEMPLATE, timeStamp, logLevel, message);
+            var line = FormatLine(timeStamp, logLevel, message);
 
             foreach(var logProvider in logProviders)
             {
@@ -212,6 +215,18 @@ namespace Common.Core.Log
             foreach (var provider in fileProviders)
             {
                 LogMessage($"Using log file: {provider.FilePath}", LogLevel.Trace);
+            }
+        }
+
+        private string FormatLine(DateTime timestamp, LogLevel logLevel, string message)
+        {
+            if (IsThreadIdNeeded)
+            {
+                return string.Format(MULTI_THREAD_LINE_TEMPLATE, timestamp, logLevel, Thread.CurrentThread.Name, Thread.CurrentThread.ManagedThreadId, message);
+            }
+            else
+            {
+                return string.Format(LINE_TEMPLATE, timestamp, logLevel, message);
             }
         }
     }

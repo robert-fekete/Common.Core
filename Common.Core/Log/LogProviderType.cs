@@ -4,6 +4,7 @@
     {
         File,
         Console,
-        UI
+        UI,
+        ThreadSafeFile
     }
 }

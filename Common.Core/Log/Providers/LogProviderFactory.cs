@@ -40,23 +40,34 @@ namespace Common.Core.Log.Providers
 
             if (logProviderType == LogProviderType.File)
             {
-                IRotateStrategy fileRotateStrategy = new NoRotateStrategy();
-                if (rotatePeriod.HasValue || maxLogFiles.HasValue)
-                {
-                    if (!rotatePeriod.HasValue)
-                    {
-                        throw new InvalidOperationException($"Rotate property can't be empty for file logger if MaxLogFiles is not empty");
-                    }
-                    if (!maxLogFiles.HasValue)
-                    {
-                        throw new InvalidOperationException($"MaxLogFiles property can't be empty for file logger if Rotate is not empty");
-                    }
-                    fileRotateStrategy = new TimeBasedRotateStrategy(rotatePeriod.Value, maxLogFiles.Value);
-                }
-                return new FileLogProvider(path, logLevel.Value, fileRotateStrategy);
+                return CreateFileLogProvider(path, logLevel, rotatePeriod, maxLogFiles);
+            }
+
+            if (logProviderType == LogProviderType.ThreadSafeFile)
+            {
+                var fileLogProvider = CreateFileLogProvider(path, logLevel, rotatePeriod, maxLogFiles);
+                return new ThreadSafeFileLogProvider(fileLogProvider, logLevel.Value);
             }
 
             throw new InvalidOperationException($"Invalid log provider type: {logProviderType}");
+        }
+
+        private static FileLogProvider CreateFileLogProvider(string? path, LogLevel? logLevel, RotatePeriod? rotatePeriod, int? maxLogFiles)
+        {
+            IRotateStrategy fileRotateStrategy = new NoRotateStrategy();
+            if (rotatePeriod.HasValue || maxLogFiles.HasValue)
+            {
+                if (!rotatePeriod.HasValue)
+                {
+                    throw new InvalidOperationException($"Rotate property can't be empty for file logger if MaxLogFiles is not empty");
+                }
+                if (!maxLogFiles.HasValue)
+                {
+                    throw new InvalidOperationException($"MaxLogFiles property can't be empty for file logger if Rotate is not empty");
+                }
+                fileRotateStrategy = new TimeBasedRotateStrategy(rotatePeriod.Value, maxLogFiles.Value);
+            }
+            return new FileLogProvider(path, logLevel.Value, fileRotateStrategy);
         }
     }
 }
