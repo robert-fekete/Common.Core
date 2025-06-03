@@ -13,6 +13,11 @@
     <PackageReference Include="RF.Common.Primitives" Version="3.3.0" />
   </ItemGroup>
 
+    <ItemGroup>
+        <InternalsVisibleTo Include="TestConsole" />
+        <InternalsVisibleTo Include="DynamicProxyGenAssembly2" />
+    </ItemGroup>
+
   <PropertyGroup>
     <Nullable>enable</Nullable>
     <Authors>robert-fekete</Authors>
@@ -23,7 +28,7 @@ List of topics:
 - E-mail
 - Logging</Description>
     <RepositoryUrl>https://github.com/robert-fekete/Common</RepositoryUrl>
-    <Version>3.9.3</Version>
+    <Version>3.9.6</Version>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
   </PropertyGroup>
 

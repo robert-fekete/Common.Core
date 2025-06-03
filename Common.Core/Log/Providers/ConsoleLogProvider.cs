@@ -23,19 +23,29 @@ namespace Common.Core.Log.Providers
 
         public void LogLine(string line)
         {
-            if (line.Contains("[Debug") || line.Contains("[Trace"))
+            // See color codes here: https://en.wikipedia.org/wiki/ANSI_escape_code#8-bit
+            string colorCode = "";
+            if (line.Contains("[Trace"))
             {
-                Console.ForegroundColor = ConsoleColor.DarkGreen;
+                colorCode = "\u001b[38;5;8m";
+            }
+            else if (line.Contains("[Debug"))
+            {
+                colorCode = "\u001b[38;5;7m";
+            }
+            else if (line.Contains("[Info"))
+            {
+                colorCode = "\u001b[38;5;15m";
             }
             else if (line.Contains("[Error"))
             {
-                Console.ForegroundColor = ConsoleColor.Red;
+                colorCode = "\u001b[38;5;9m";
             }
             else if (line.Contains("[Warning"))
             {
-                Console.ForegroundColor = ConsoleColor.DarkMagenta;
+                colorCode = "\u001b[38;5;11m";
             }
-            Console.WriteLine(line);
+            Console.WriteLine($"{colorCode}{line}");
 
             Console.ForegroundColor = DefaultConsoleColor;
         }
