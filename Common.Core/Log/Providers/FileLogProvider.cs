@@ -23,14 +23,14 @@ namespace Common.Core.Log.Providers
 
         public async Task LogLineAsync(string line, CancellationToken cancellationToken)
         {
-            var filePath = rotateStrategy.GetLogPath(FilePath, DateTime.Now);
+            var filePath = rotateStrategy.GetLogPath(FilePath, DateTime.UtcNow);
             await File.AppendAllTextAsync(filePath, line, cancellationToken);
             await File.AppendAllTextAsync(filePath, Environment.NewLine, cancellationToken);
         }
 
         public void LogLine(string line)
         {
-            var filePath = rotateStrategy.GetLogPath(FilePath, DateTime.Now);
+            var filePath = rotateStrategy.GetLogPath(FilePath, DateTime.UtcNow);
             File.AppendAllText(filePath, line);
             File.AppendAllText(filePath, Environment.NewLine);
         }

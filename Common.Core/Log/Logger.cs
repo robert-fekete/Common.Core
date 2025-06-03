@@ -134,7 +134,7 @@ namespace Common.Core.Log
                 return;
             }
 
-            var timeStamp = DateTime.Now;
+            var timeStamp = DateTime.UtcNow;
             LogLine(message, logLevel, timeStamp);
         }
 
@@ -145,7 +145,7 @@ namespace Common.Core.Log
                 return;
             }
 
-            var timeStamp = DateTime.Now;
+            var timeStamp = DateTime.UtcNow;
             LogLine(message, logLevel, timeStamp);
             LogLine(ex.Message, logLevel, timeStamp);
             if (ex.StackTrace != null)
@@ -176,7 +176,7 @@ namespace Common.Core.Log
                 return;
             }
 
-            var timeStamp = DateTime.Now;
+            var timeStamp = DateTime.UtcNow;
             await LogLineAsync(message, logLevel, timeStamp, cancellationToken);
         }
 
@@ -187,7 +187,7 @@ namespace Common.Core.Log
                 return;
             }
 
-            var timeStamp = DateTime.Now;
+            var timeStamp = DateTime.UtcNow;
             await LogLineAsync(message, logLevel, timeStamp, cancellationToken);
             await LogLineAsync(ex.Message, logLevel, timeStamp, cancellationToken);
             if (ex.StackTrace != null)
