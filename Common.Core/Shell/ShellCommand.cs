@@ -60,7 +60,7 @@ namespace Common.Core.Shell
                 }
             }
 
-            await Task.Run(() => process.WaitForExit());
+            await Task.Run(() => process.WaitForExit(), token);
         }
 
         private void Process_OutputDataReceived(object sender, DataReceivedEventArgs e)
