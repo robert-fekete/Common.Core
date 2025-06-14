@@ -147,7 +147,7 @@ namespace Common.Core.Log
 
             var timeStamp = DateTime.UtcNow;
             LogLine(message, logLevel, timeStamp);
-            LogLine(ex.Message, logLevel, timeStamp);
+            LogLine($"[{ex.GetType()}] {ex.Message}", logLevel, timeStamp);
             if (ex.StackTrace != null)
             {
                 LogLine(ex.StackTrace, logLevel, timeStamp);
@@ -189,7 +189,7 @@ namespace Common.Core.Log
 
             var timeStamp = DateTime.UtcNow;
             await LogLineAsync(message, logLevel, timeStamp, cancellationToken);
-            await LogLineAsync(ex.Message, logLevel, timeStamp, cancellationToken);
+            await LogLineAsync($"[{ex.GetType()}] {ex.Message}", logLevel, timeStamp, cancellationToken);
             if (ex.StackTrace != null)
             {
                 await LogLineAsync(ex.StackTrace, logLevel, timeStamp, cancellationToken);
